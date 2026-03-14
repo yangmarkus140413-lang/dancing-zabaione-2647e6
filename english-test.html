@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Level Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0ff 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4a6cf7 0%, #3a5ce2 100%);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(74, 108, 247, 0.25);
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #4a6cf7, #7a94ff);
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+            color: #1a1d23;
+            animation: fadeIn 1s ease;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 32px;
+            animation: fadeIn 1s ease 0.2s both;
+        }
+
+        .audio-section {
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0ff 100%);
+            border-radius: 16px;
+            border: 1px solid #e0e8ff;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        .audio-title {
+            font-size: 16px;
+            color: #4a6cf7;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 500px;
+            outline: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        audio:hover {
+            box-shadow: 0 4px 12px rgba(74, 108, 247, 0.15);
+        }
+
+        .section {
+            margin-bottom: 32px;
+            animation: fadeIn 1s ease 0.4s both;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f4ff;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: #4a6cf7;
+            border-radius: 2px;
+        }
+
+        .question {
+            margin: 20px 0;
+            font-size: 15px;
+            padding-left: 8px;
+            border-left: 3px solid transparent;
+            transition: border-color 0.3s ease;
+            position: relative;
+            padding-right: 120px;
+        }
+
+        .question:hover {
+            border-left: 3px solid #4a6cf7;
+        }
+
+        /* 对错标注样式 */
+        .correct-mark {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .correct { color: #28a745; }
+        .incorrect { color: #dc3545; }
+
+        /* 正确答案提示样式 */
+        .answer-hint {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #4a6cf7;
+            display: none;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .option {
+            padding: 10px 20px;
+            border: 1px solid #e0e8ff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .option:hover {
+            border-color: #4a6cf7;
+            background: #f0f4ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(74, 108, 247, 0.1);
+        }
+
+        .option.active {
+            background: linear-gradient(135deg, #4a6cf7 0%, #3a5ce2 100%);
+            color: white;
+            border-color: #4a6cf7;
+            box-shadow: 0 4px 12px rgba(74, 108, 247, 0.2);
+        }
+
+        input.blank {
+            border: none;
+            border-bottom: 2px solid #e0e8ff;
+            width: 100px;
+            text-align: center;
+            padding: 4px 8px;
+            outline: none;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        input.blank:focus {
+            border-bottom: 2px solid #4a6cf7;
+        }
+
+        /* 句型转换对错样式 */
+        .blank.correct {
+            border-bottom: 2px solid #28a745;
+        }
+        .blank.incorrect {
+            border-bottom: 2px solid #dc3545;
+        }
+
+        .reading-passage {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f5f8ff 100%);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.7;
+            border: 1px solid #f0f4ff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 220px;
+            margin: 40px auto;
+            padding: 16px;
+            background: linear-gradient(135deg, #4a6cf7 0%, #3a5ce2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 16px rgba(74, 108, 247, 0.25);
+            animation: fadeIn 1s ease 0.5s both;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #3a5ce2 0%, #2a4bd2 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 108, 247, 0.35);
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 12px rgba(74, 108, 247, 0.2);
+        }
+
+        .result {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1d23;
+            margin-top: 20px;
+            display: none;
+            padding: 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0ff 100%);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 24px;
+            }
+            .title {
+                font-size: 26px;
+            }
+            .options {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .option {
+                min-width: 100%;
+            }
+            .question {
+                padding-right: 80px;
+            }
+            .correct-mark {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="logo-container">
+            <div class="logo">
+                <span class="logo-text">E</span>
+            </div>
+        </div>
+
+        <div class="title">English Level Test</div>
+        <div class="subtitle">Junior High | Total Score: 25 points</div>
+
+        <div class="audio-section">
+            <div class="audio-title">Listening Audio</div>
+            <audio id="audio-player" controls>
+                <source src="audio-files/listening-audio.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <!-- 听力 1-10 -->
+        <div class="section" id="listening-section">
+            <div class="section-title">Listening Comprehension (10 points)</div>
+            <div class="question">1. Who is very intelligent?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: C</div>
+            </div>
+            <div class="question">2. Who was shy at the beginning?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">3. Who is very sociable?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: A</div>
+            </div>
+            <div class="question">4. Who can help with schoolwork?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: C</div>
+            </div>
+            <div class="question">5. Who likes sports?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: A</div>
+            </div>
+            <div class="question">6. Who works the hardest?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: C</div>
+            </div>
+            <div class="question">7. Who loves watching movies?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: A</div>
+            </div>
+            <div class="question">8. Who will always keep a promise?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">9. Who will make you laugh?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: A</div>
+            </div>
+            <div class="question">10. Who has the darkest hair?
+                <div class="options"><div class="option">A. Emily</div><div class="option">B. Mark</div><div class="option">C. Lily</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: C</div>
+            </div>
+        </div>
+
+        <!-- 语法 11-20 -->
+        <div class="section" id="grammar-section">
+            <div class="section-title">Vocabulary & Grammar (10 points)</div>
+            <div class="question">11. My mother often ______ TV in the evening.
+                <div class="options"><div class="option">A. watch</div><div class="option">B. watches</div><div class="option">C. watching</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">12. Look! The birds ______ in the tree.
+                <div class="options"><div class="option">A. sing</div><div class="option">B. are singing</div><div class="option">C. sings</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">13. There ______ some milk in the cup.
+                <div class="options"><div class="option">A. is</div><div class="option">B. are</div><div class="option">C. have</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: A</div>
+            </div>
+            <div class="question">14. This is ______ interesting book. I like it very much.
+                <div class="options"><div class="option">A. a</div><div class="option">B. an</div><div class="option">C. the</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">15. — ______ do you go to school? — By bike.
+                <div class="options"><div class="option">A. What</div><div class="option">B. How</div><div class="option">C. Where</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">16. He ______ to school yesterday.
+                <div class="options"><div class="option">A. go</div><div class="option">B. goes</div><div class="option">C. went</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: C</div>
+            </div>
+            <div class="question">17. I want ______ a doctor in the future.
+                <div class="options"><div class="option">A. be</div><div class="option">B. to be</div><div class="option">C. being</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">18. She is good ______ English.
+                <div class="options"><div class="option">A. in</div><div class="option">B. at</div><div class="option">C. on</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">19. They ______ football last Sunday.
+                <div class="options"><div class="option">A. play</div><div class="option">B. plays</div><div class="option">C. played</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: C</div>
+            </div>
+            <div class="question">20. — Did you clean your room? — Yes, I ______.
+                <div class="options"><div class="option">A. do</div><div class="option">B. did</div><div class="option">C. am</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+        </div>
+
+        <!-- 句型转换 21-25 -->
+        <div class="section" id="transform-section">
+            <div class="section-title">Sentence Transformation (5 points)</div>
+            <div class="question">21. He likes playing basketball. (Negative)<br>He <input class="blank"> <input class="blank"> playing basketball.
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: doesn’t like</div>
+            </div>
+            <div class="question">22. She goes to school by bus. (How)<br><input class="blank"> <input class="blank"> she go to school?
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: How does</div>
+            </div>
+            <div class="question">23. I was at home yesterday.<br><input class="blank"> you at home yesterday?
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: Were</div>
+            </div>
+            <div class="question">24. They played games after school. (Negative)<br>They <input class="blank"> <input class="blank"> games after school.
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: didn’t play</div>
+            </div>
+            <div class="question">25. Tom can swim very fast. (Negative)<br>Tom <input class="blank"> swim very fast.
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: can’t</div>
+            </div>
+        </div>
+
+        <!-- 阅读 26-35 -->
+        <div class="section" id="reading-section">
+            <div class="section-title">Reading Comprehension (10 points)</div>
+            <div class="reading-passage">
+Dear Tom,<br><br>
+I’m very happy to be your pen friend. I am 14 years old. I study in Grade 8. I go to school from Monday to Friday.<br>
+My favorite subject is English because I think it is useful and fun. I often read English stories and listen to English songs.<br>
+On weekends, I usually go to the library or play basketball with my friends. Sometimes I help my mother clean the house.<br>
+What about you? Please write to me soon.<br><br>
+Yours,<br>
+Li Hua
+            </div>
+            <div class="question">26. Li Hua is 14 years old. ( )
+                <div class="options"><div class="option">A. T</div><div class="option">B. F</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: T</div>
+            </div>
+            <div class="question">27. Li Hua is in Grade Seven. ( )
+                <div class="options"><div class="option">A. T</div><div class="option">B. F</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: F</div>
+            </div>
+            <div class="question">28. Li Hua’s favorite subject is English. ( )
+                <div class="options"><div class="option">A. T</div><div class="option">B. F</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: T</div>
+            </div>
+            <div class="question">29. Li Hua goes to school on Saturday. ( )
+                <div class="options"><div class="option">A. T</div><div class="option">B. F</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: F</div>
+            </div>
+            <div class="question">30. Li Hua sometimes helps her mother clean the house. ( )
+                <div class="options"><div class="option">A. T</div><div class="option">B. F</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: T</div>
+            </div>
+            <div class="question">31. Li Hua is Tom’s ______.
+                <div class="options"><div class="option">A. classmate</div><div class="option">B. pen friend</div><div class="option">C. sister</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">32. Li Hua thinks English is ______.
+                <div class="options"><div class="option">A. boring</div><div class="option">B. difficult</div><div class="option">C. useful</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: C</div>
+            </div>
+            <div class="question">33. On weekends, Li Hua usually ______.
+                <div class="options"><div class="option">A. watches TV</div><div class="option">B. goes to the library</div><div class="option">C. plays computer games</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: B</div>
+            </div>
+            <div class="question">34. Li Hua often ______ English stories.
+                <div class="options"><div class="option">A. reads</div><div class="option">B. writes</div><div class="option">C. buys</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: A</div>
+            </div>
+            <div class="question">35. This is a ______.
+                <div class="options"><div class="option">A. letter</div><div class="option">B. story</div><div class="option">C. diary</div></div>
+                <div class="correct-mark"></div>
+                <div class="answer-hint">Correct Answer: A</div>
+            </div>
+        </div>
+
+        <button class="btn-submit" id="submit">Submit Test</button>
+        <div class="result" id="result">Your Score: 0 / 25</div>
+    </div>
+</div>
+
+<script>
+// 选项点击
+document.querySelectorAll('.option').forEach(item => {
+    item.addEventListener('click', () => {
+        const p = item.parentElement;
+        p.querySelectorAll('.option').forEach(o => o.classList.remove('active'));
+        item.classList.add('active');
+    });
+});
+
+// 答案库
+const answers = {
+    listening: ['C','B','A','C','A','C','A','B','A','C'],
+    grammar: ['B','B','A','B','B','C','B','B','C','B'],
+    transform: [
+        ['doesn’t','like'],
+        ['How','does'],
+        ['Were'],
+        ['didn’t','play'],
+        ['can’t']
+    ],
+    reading: ['T','F','T','F','T','B','C','B','A','A']
+};
+
+// 提交判分+对错标注
+document.getElementById('submit').addEventListener('click', () => {
+    let score = 0;
+    const allQuestions = document.querySelectorAll('.question');
+    // 重置所有标注
+    allQuestions.forEach(q => {
+        q.querySelector('.correct-mark').textContent = '';
+        q.querySelector('.answer-hint').style.display = 'none';
+        q.querySelectorAll('.blank').forEach(b => {
+            b.classList.remove('correct', 'incorrect');
+        });
+    });
+
+    // 1. 听力判分+标注 (1-10题)
+    const listeningOpts = document.querySelectorAll('#listening-section .option.active');
+    listeningOpts.forEach((opt, idx) => {
+        const selected = opt.textContent.trim().charAt(0);
+        const correctAns = answers.listening[idx];
+        const markEl = document.querySelectorAll('#listening-section .correct-mark')[idx];
+        const hintEl = document.querySelectorAll('#listening-section .answer-hint')[idx];
+        
+        if (selected === correctAns) {
+            markEl.textContent = '✅';
+            markEl.className = 'correct-mark correct';
+            score += 1;
+        } else {
+            markEl.textContent = '❌';
+            markEl.className = 'correct-mark incorrect';
+        }
+        hintEl.style.display = 'block';
+    });
+
+    // 2. 语法判分+标注 (11-20题)
+    const grammarOpts = document.querySelectorAll('#grammar-section .option.active');
+    grammarOpts.forEach((opt, idx) => {
+        const selected = opt.textContent.trim().charAt(0);
+        const correctAns = answers.grammar[idx];
+        const markEl = document.querySelectorAll('#grammar-section .correct-mark')[idx];
+        const hintEl = document.querySelectorAll('#grammar-section .answer-hint')[idx];
+        
+        if (selected === correctAns) {
+            markEl.textContent = '✅';
+            markEl.className = 'correct-mark correct';
+            score += 1;
+        } else {
+            markEl.textContent = '❌';
+            markEl.className = 'correct-mark incorrect';
+        }
+        hintEl.style.display = 'block';
+    });
+
+    // 3. 句型转换判分+标注 (21-25题)
+    const transformBlanks = document.querySelectorAll('#transform-section .blank');
+    const flatTransform = answers.transform.flat();
+    let transformScore = 0;
+    
+    transformBlanks.forEach((input, idx) => {
+        const inputVal = input.value.trim().toLowerCase();
+        const correctVal = flatTransform[idx].toLowerCase();
+        const qIdx = Math.floor(idx / (idx < 2 ? 2 : idx < 3 ? 1 : idx < 5 ? 2 : 1)); // 对应21-25题索引
+        const markEl = document.querySelectorAll('#transform-section .correct-mark')[qIdx];
+        const hintEl = document.querySelectorAll('#transform-section .answer-hint')[qIdx];
+        
+        if (inputVal === correctVal) {
+            input.classList.add('correct');
+            input.classList.remove('incorrect');
+            transformScore += 0.5;
+        } else {
+            input.classList.add('incorrect');
+            input.classList.remove('correct');
+        }
+        hintEl.style.display = 'block';
+        
+        // 每道题最后一个空时更新对错标记
+        const lastBlankIdx = [1,3,4,6,7]; // 21(1),22(3),23(4),24(6),25(7)
+        if (lastBlankIdx.includes(idx)) {
+            const qScore = idx < 2 ? (transformBlanks[0].classList.contains('correct') && transformBlanks[1].classList.contains('correct')) ? 1 : 0 :
+                           idx < 4 ? (transformBlanks[2].classList.contains('correct') && transformBlanks[3].classList.contains('correct')) ? 1 : 0 :
+                           idx < 5 ? transformBlanks[4].classList.contains('correct') ? 1 : 0 :
+                           idx < 7 ? (transformBlanks[5].classList.contains('correct') && transformBlanks[6].classList.contains('correct')) ? 1 : 0 :
+                           transformBlanks[7].classList.contains('correct') ? 1 : 0;
+            
+            markEl.textContent = qScore ? '✅' : '❌';
+            markEl.className = qScore ? 'correct-mark correct' : 'correct-mark incorrect';
+        }
+    });
+    score += transformScore;
+
+    // 4. 阅读理解判分+标注 (26-35题)
+    const readingOpts = document.querySelectorAll('#reading-section .option.active');
+    readingOpts.forEach((opt, idx) => {
+        const selected = opt.textContent.trim().charAt(0);
+        const correctAns = answers.reading[idx];
+        const markEl = document.querySelectorAll('#reading-section .correct-mark')[idx];
+        const hintEl = document.querySelectorAll('#reading-section .answer-hint')[idx];
+        
+        if (selected === correctAns) {
+            markEl.textContent = '✅';
+            markEl.className = 'correct-mark correct';
+            score += 1;
+        } else {
+            markEl.textContent = '❌';
+            markEl.className = 'correct-mark incorrect';
+        }
+        hintEl.style.display = 'block';
+    });
+
+    // 显示总分
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('result').innerText = `Your Score: ${score.toFixed(1)} / 25`;
+});
+</script>
+</body>
+</html>
